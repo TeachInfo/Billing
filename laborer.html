@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laborer Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container laborer-theme">
+        <header class="dashboard-header laborer-header">
+            <div class="header-content">
+                <div class="header-title">
+                    <div class="role-icon laborer-icon">🔧</div>
+                    <h1>Laborer Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <span id="laborerName" class="user-name"></span>
+                    <button id="logoutBtn" class="btn btn-logout">🚪 Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="dashboard-nav laborer-nav">
+            <button class="nav-btn active" data-section="create-job">Create Job</button>
+            <button class="nav-btn" data-section="my-jobs">My Jobs</button>
+        </nav>
+
+        <main class="dashboard-content">
+            <!-- Create Job Section -->
+            <section id="create-job" class="content-section active">
+                <h2>Create New Job</h2>
+                <div class="customer-search">
+                    <h3>Find Customer</h3>
+                    <div class="form-group">
+                        <input type="text" id="customerSearch" placeholder="Search by name or ID...">
+                        <button type="button" id="searchCustomerBtn" class="btn btn-secondary">Search</button>
+                    </div>
+                    <div id="customerSearchResults" class="search-results"></div>
+                    <button type="button" id="registerNewCustomerBtn" class="btn btn-secondary">Register New Customer</button>
+                </div>
+
+                <!-- Register New Customer Form -->
+                <div id="registerCustomerForm" style="display: none;">
+                    <h3>Register New Customer</h3>
+                    <form id="newCustomerForm">
+                        <div class="form-group">
+                            <label for="newCustomerName">Full Name</label>
+                            <input type="text" id="newCustomerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newCustomerId">National ID Number</label>
+                            <input type="text" id="newCustomerId" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newCustomerAddress">Address</label>
+                            <textarea id="newCustomerAddress" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="newCustomerWhatsapp">WhatsApp Number</label>
+                            <input type="text" id="newCustomerWhatsapp" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Register & Continue</button>
+                        <button type="button" id="cancelRegisterBtn" class="btn btn-secondary">Cancel</button>
+                    </form>
+                </div>
+
+                <!-- Job Items Form -->
+                <div id="jobFormContainer" style="display: none;">
+                    <h3>Job Details</h3>
+                    <div id="selectedCustomerInfo" class="selected-customer"></div>
+                    <form id="jobForm">
+                        <div id="priceListInfo" style="background: #e7f3ff; padding: 15px; border-radius: 5px; margin-bottom: 20px; border-left: 4px solid #667eea;">
+                            <strong>Price List Items Available</strong>
+                            <div id="priceListItems" style="margin-top: 10px;"></div>
+                        </div>
+                        <div id="jobItems">
+                            <div class="job-item">
+                                <div class="form-group">
+                                    <label>Service Name</label>
+                                    <select class="item-name-select" onchange="selectPriceItem(this)">
+                                        <option value="">Select from price list or type manually</option>
+                                    </select>
+                                    <input type="text" class="item-name" placeholder="Or type service name manually" style="margin-top: 5px;">
+                                </div>
+                                <div class="form-group">
+                                    <label>Quantity</label>
+                                    <input type="number" class="item-qty" min="1" value="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit Price</label>
+                                    <input type="number" class="item-price" step="0.01" min="0" required>
+                                </div>
+                                <button type="button" class="btn btn-danger remove-item">Remove</button>
+                            </div>
+                        </div>
+                        <button type="button" id="addItemBtn" class="btn btn-secondary">Add Item</button>
+                        <button type="submit" class="btn btn-primary">Create Job</button>
+                    </form>
+                    <div id="jobMessage" class="message"></div>
+                </div>
+            </section>
+
+            <!-- My Jobs Section -->
+            <section id="my-jobs" class="content-section">
+                <h2>My Jobs</h2>
+                <div id="myJobsList" class="jobs-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/laborer.js"></script>
+</body>
+</html>
+

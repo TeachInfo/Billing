@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container admin-theme">
+        <header class="dashboard-header admin-header">
+            <div class="header-content">
+                <div class="header-title">
+                    <div class="role-icon admin-icon">👑</div>
+                    <h1>Admin Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <span id="adminName" class="user-name"></span>
+                    <button id="logoutBtn" class="btn btn-logout">🚪 Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <nav class="dashboard-nav admin-nav">
+            <button class="nav-btn active" data-section="admin-profile">My Profile</button>
+            <button class="nav-btn" data-section="shop-settings">Shop Settings</button>
+            <button class="nav-btn" data-section="create-laborer">Create Laborer</button>
+            <button class="nav-btn" data-section="create-cashier">Create Cashier</button>
+            <button class="nav-btn" data-section="create-biller">Create Biller</button>
+            <button class="nav-btn" data-section="user-management">User Management</button>
+            <button class="nav-btn" data-section="create-customer">Create Special Customer</button>
+            <button class="nav-btn" data-section="customer-credit">Customer Credit</button>
+            <button class="nav-btn" data-section="price-list">Price List</button>
+            <button class="nav-btn" data-section="upload-logo">Upload Logo</button>
+            <button class="nav-btn" data-section="sales-reports">Sales Reports</button>
+        </nav>
+
+        <main class="dashboard-content">
+            <!-- Admin Profile Section -->
+            <section id="admin-profile" class="content-section active">
+                <h2>My Profile</h2>
+                <p style="color: #666; margin-bottom: 25px;">Update your username and password</p>
+                <form id="adminProfileForm">
+                    <div class="form-group">
+                        <label for="adminProfileFullName">Full Name</label>
+                        <input type="text" id="adminProfileFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminProfileNationalId">National ID Number</label>
+                        <input type="text" id="adminProfileNationalId">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminProfileUsername">Username</label>
+                        <input type="text" id="adminProfileUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminProfileCurrentPassword">Current Password</label>
+                        <input type="password" id="adminProfileCurrentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminProfileNewPassword">New Password (leave blank to keep current)</label>
+                        <input type="password" id="adminProfileNewPassword">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminProfileConfirmPassword">Confirm New Password</label>
+                        <input type="password" id="adminProfileConfirmPassword">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+                <div id="adminProfileMessage" class="message"></div>
+            </section>
+
+            <!-- Shop Settings Section -->
+            <section id="shop-settings" class="content-section">
+                <h2>Shop Settings</h2>
+                <p style="color: #666; margin-bottom: 25px;">Manage shop name and contact information</p>
+                <form id="shopSettingsForm">
+                    <div class="form-group">
+                        <label for="shopNameInput">Shop Name</label>
+                        <input type="text" id="shopNameInput" required>
+                        <small style="color: #666; display: block; margin-top: 5px;">This name will appear on the login page and all invoices</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="shopContactInput">Shop Contact Information</label>
+                        <textarea id="shopContactInput" rows="3" placeholder="Address, Phone, Email, etc."></textarea>
+                        <small style="color: #666; display: block; margin-top: 5px;">Contact information will appear on invoices and reports</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="shopTermsInput">Terms & Conditions / Return Policy</label>
+                        <textarea id="shopTermsInput" rows="4" placeholder="Enter terms and conditions that will appear on invoices"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                </form>
+                <div id="shopSettingsMessage" class="message"></div>
+            </section>
+
+            <!-- Create Laborer Section -->
+            <section id="create-laborer" class="content-section">
+                <h2>Create Laborer</h2>
+                <form id="createLaborerForm">
+                    <div class="form-group">
+                        <label for="laborerFullName">Full Name</label>
+                        <input type="text" id="laborerFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="laborerNationalId">National ID Number</label>
+                        <input type="text" id="laborerNationalId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="laborerUsername">Username</label>
+                        <input type="text" id="laborerUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="laborerPassword">Password</label>
+                        <input type="password" id="laborerPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Laborer</button>
+                </form>
+                <div id="laborerMessage" class="message"></div>
+            </section>
+
+            <!-- Create Cashier Section -->
+            <section id="create-cashier" class="content-section">
+                <h2>Create Cashier</h2>
+                <form id="createCashierForm">
+                    <div class="form-group">
+                        <label for="cashierFullName">Full Name</label>
+                        <input type="text" id="cashierFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cashierNationalId">National ID Number</label>
+                        <input type="text" id="cashierNationalId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cashierUsername">Username</label>
+                        <input type="text" id="cashierUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cashierPassword">Password</label>
+                        <input type="password" id="cashierPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Cashier</button>
+                </form>
+                <div id="cashierMessage" class="message"></div>
+            </section>
+
+            <!-- Create Biller Section -->
+            <section id="create-biller" class="content-section">
+                <h2>Create Biller</h2>
+                <form id="createBillerForm">
+                    <div class="form-group">
+                        <label for="billerFullName">Full Name</label>
+                        <input type="text" id="billerFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="billerNationalId">National ID Number</label>
+                        <input type="text" id="billerNationalId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="billerUsername">Username</label>
+                        <input type="text" id="billerUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="billerPassword">Password</label>
+                        <input type="password" id="billerPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Biller</button>
+                </form>
+                <div id="billerMessage" class="message"></div>
+            </section>
+
+            <!-- User Management Section -->
+            <section id="user-management" class="content-section">
+                <h2>User Management</h2>
+                <div class="form-group">
+                    <label>Filter by Role:</label>
+                    <select id="userRoleFilter" onchange="loadUsers()">
+                        <option value="">All Users</option>
+                        <option value="laborer">Laborers</option>
+                        <option value="cashier">Cashiers</option>
+                        <option value="biller">Billers</option>
+                    </select>
+                </div>
+                <div id="usersList" class="users-list"></div>
+            </section>
+
+            <!-- Edit User Modal -->
+            <div id="editUserModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Edit User</h2>
+                    <form id="editUserForm">
+                        <input type="hidden" id="editUserId">
+                        <div class="form-group">
+                            <label for="editUserFullName">Full Name</label>
+                            <input type="text" id="editUserFullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editUserNationalId">National ID Number</label>
+                            <input type="text" id="editUserNationalId" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editUserUsername">Username</label>
+                            <input type="text" id="editUserUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editUserPassword">New Password (leave blank to keep current)</label>
+                            <input type="password" id="editUserPassword">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update User</button>
+                    </form>
+                    <div id="editUserMessage" class="message"></div>
+                </div>
+            </div>
+
+            <!-- Create Special Customer Section -->
+            <section id="create-customer" class="content-section">
+                <h2>Create Special Customer</h2>
+                <form id="createCustomerForm">
+                    <div class="form-group">
+                        <label for="customerFullName">Full Name</label>
+                        <input type="text" id="customerFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerNationalId">National ID Number</label>
+                        <input type="text" id="customerNationalId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">Address</label>
+                        <textarea id="customerAddress" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerWhatsapp">WhatsApp Number</label>
+                        <input type="text" id="customerWhatsapp" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Customer</button>
+                </form>
+                <div id="customerMessage" class="message"></div>
+            </section>
+
+            <!-- Price List Section -->
+            <section id="price-list" class="content-section">
+                <h2>Price List Management</h2>
+                <div style="margin-bottom: 20px;">
+                    <button type="button" id="addPriceItemBtn" class="btn btn-primary">Add New Item</button>
+                </div>
+                
+                <!-- Add/Edit Price Item Form -->
+                <div id="priceItemFormContainer" style="display: none; background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <h3 id="priceItemFormTitle">Add Price Item</h3>
+                    <form id="priceItemForm">
+                        <input type="hidden" id="priceItemId">
+                        <div class="form-group">
+                            <label for="priceItemCategory">Category</label>
+                            <select id="priceItemCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="stationary">Stationary</option>
+                                <option value="printing">Printing</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="priceItemName">Service/Item Name</label>
+                            <input type="text" id="priceItemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="priceItemPrice">Unit Price</label>
+                            <input type="number" id="priceItemPrice" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="priceItemDescription">Description (Optional)</label>
+                            <textarea id="priceItemDescription" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Item</button>
+                        <button type="button" id="cancelPriceItemBtn" class="btn btn-secondary">Cancel</button>
+                    </form>
+                    <div id="priceItemMessage" class="message"></div>
+                </div>
+
+                <!-- Price List Display -->
+                <div id="priceListDisplay">
+                    <h3>Stationary Items</h3>
+                    <div id="stationaryItems" class="price-list-items"></div>
+                    
+                    <h3 style="margin-top: 30px;">Printing Items</h3>
+                    <div id="printingItems" class="price-list-items"></div>
+                </div>
+            </section>
+
+            <!-- Upload Logo Section -->
+            <section id="upload-logo" class="content-section">
+                <h2>Upload Shop Logo</h2>
+                <form id="uploadLogoForm">
+                    <div class="form-group">
+                        <label for="logoFile">Select Logo Image</label>
+                        <input type="file" id="logoFile" accept="image/*" required>
+                    </div>
+                    <div id="logoPreview" class="logo-preview"></div>
+                    <button type="submit" class="btn btn-primary">Upload Logo</button>
+                </form>
+                <div id="logoMessage" class="message"></div>
+            </section>
+
+            <!-- Customer Credit Section -->
+            <section id="customer-credit" class="content-section">
+                <h2>Customer Credit Management</h2>
+                <p style="color: #666; margin-bottom: 20px;">Customers with outstanding credit balance are displayed below.</p>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="searchCreditCustomer">Search Customer (Name or ID):</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="searchCreditCustomer" placeholder="Enter customer name or ID to filter..." style="flex: 1;" oninput="filterCreditCustomers()">
+                        <button type="button" class="btn btn-secondary" onclick="clearCreditSearch()">Clear</button>
+                    </div>
+                </div>
+                <div id="creditCustomersList" style="margin-top: 20px;"></div>
+                
+                <!-- Credit Balance Display -->
+                <div id="creditBalanceDisplay" style="display: none; margin-top: 20px; background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <h3>Credit Balance Information</h3>
+                    <div id="creditBalanceDetails"></div>
+                    <div style="margin-top: 15px;">
+                        <button type="button" class="btn btn-primary" onclick="sendCreditReminder('sms')">Send SMS Reminder</button>
+                        <button type="button" class="btn btn-primary" onclick="sendCreditReminder('whatsapp')">Send WhatsApp Reminder</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sales Reports Section -->
+            <section id="sales-reports" class="content-section">
+                <h2>Sales Reports</h2>
+                <div class="report-filters">
+                    <div class="form-group">
+                        <label>
+                            <input type="radio" name="reportType" value="daterange" checked> Date Range
+                        </label>
+                        <label>
+                            <input type="radio" name="reportType" value="month"> Month
+                        </label>
+                    </div>
+                    <div class="form-group" id="dateRangeGroup">
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate" required>
+                        <label for="endDate">End Date</label>
+                        <input type="date" id="endDate" required>
+                    </div>
+                    <div class="form-group" id="monthGroup" style="display: none;">
+                        <label for="reportMonth">Select Month</label>
+                        <input type="month" id="reportMonth" required>
+                    </div>
+                    <button type="button" id="generateReportBtn" class="btn btn-primary">Generate Report</button>
+                    <button type="button" id="exportPdfBtn" class="btn btn-secondary" style="display: none;">Export PDF</button>
+                    <button type="button" id="exportExcelBtn" class="btn btn-secondary" style="display: none;">Export Excel</button>
+                </div>
+                <div id="reportResults" class="report-results"></div>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sms.js"></script>
+    <script src="js/whatsapp.js"></script>
+    <script src="js/report.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
+
